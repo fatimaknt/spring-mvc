@@ -9,7 +9,7 @@ import org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
-import jakarta.persistence.EntityManagerFactory;  // ← Changé
+import jakarta.persistence.EntityManagerFactory;
 import javax.sql.DataSource;
 
 @Configuration
@@ -20,9 +20,22 @@ public class AppConfig {
     public DataSource dataSource() {
         BasicDataSource ds = new BasicDataSource();
         ds.setDriverClassName("org.postgresql.Driver");
-        ds.setUrl("jdbc:postgresql://localhost:5432/groupe2_mvc");
-        ds.setUsername("postgres");
-        ds.setPassword("root");
+
+        // Utiliser les variables d'environnement ou valeurs par défaut
+        String url = System.getenv("DB_URL");
+        String username = System.getenv("DB_USERNAME");
+        String password = System.getenv("DB_PASSWORD");
+
+        ds.setUrl(url != null ? url : "jdbc:postgresql://localhost:5432/groupe2_mvc");
+        ds.setUsername(username != null ? username : "postgres");
+        ds.setPassword(password != null ? password : "root");
+
+        // Paramètres de connexion
+        ds.setMaxTotal(10);
+        ds.setMaxIdle(5);
+        ds.setMinIdle(2);
+        ds.setMaxWaitMillis(10000);
+
         return ds;
     }
 

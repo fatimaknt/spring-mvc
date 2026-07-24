@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16
+    container_name: gestion_spring_mvc-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: groupe2_mvc
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d groupe2_mvc"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    image: fatimakanoute0109/spring-mvc:latest
+    container_name: gestion_spring_mvc-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/groupe2_mvc
+      DB_USERNAME: postgres
+      DB_PASSWORD: root
+    ports:
+      # ✅ Correction : mapper le port 8082 hôte → 8080 conteneur
+      - "8082:8080"
+    # Optionnel : si votre application a besoin de variables supplémentaires
+    # - "8090:8080"  # Si vous voulez un autre port
+
+volumes:
+  db_data:
