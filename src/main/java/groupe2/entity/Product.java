@@ -1,10 +1,12 @@
 package groupe2.entity;
 
 
-import javax.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "products")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Product {
 
     @Id
@@ -14,6 +16,10 @@ public class Product {
     private String libelle;
 
     private double prix;
+    // Relation ManyToOne avec Type
+    @ManyToOne
+    @JoinColumn(name = "type_id")
+    private Type type;
 
     public Product() {
     }
@@ -22,6 +28,18 @@ public class Product {
         this.id = id;
         this.libelle = libelle;
         this.prix = prix;
+    }
+
+
+    //gettt sett
+
+
+    public Type getType() {
+        return type;
+    }
+
+    public void setType(Type type) {
+        this.type = type;
     }
 
     public Long getId() {

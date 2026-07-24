@@ -20,7 +20,7 @@
             <td>${type.description}</td>
             <td>
                 <a href="${pageContext.request.contextPath}/type/edit/${type.id}">Modifier</a>
-                <a href="${pageContext.request.contextPath}/type/delete/${type.id}" onclick="return confirm('Confirmer la suppression ?')">Supprimer</a>
+                <a href="${pageContext.request.contextPath}/type/delete/${type.id}">Supprimer</a>
             </td>
         </tr>
     </c:forEach>

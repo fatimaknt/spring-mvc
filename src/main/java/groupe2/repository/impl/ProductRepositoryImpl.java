@@ -1,12 +1,13 @@
 package groupe2.repository.impl;
 
+
 import groupe2.entity.Product;
 import groupe2.repository.ProductRepository;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Repository;
 
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
-import javax.transaction.Transactional;
 import java.util.List;
 
 @Repository
@@ -17,8 +18,8 @@ public class ProductRepositoryImpl implements ProductRepository {
 
     @Override
     @Transactional
-    public void save(Product product) {
-        entityManager.merge(product);
+    public Product save(Product product) {
+        return entityManager.merge(product);
     }
 
     @Override
